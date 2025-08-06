@@ -1,11 +1,11 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppSelector } from 'src/hooks';
-import { selectFavoriteContacts } from 'src/store/selectors';
+import { contactsStore } from 'src/store';
 
-export const FavoritListPage = () => {
-	const favoriteContacts = useAppSelector(selectFavoriteContacts);
-
+export const FavoritListPage = observer(() => {
+	
+const favoriteContacts = contactsStore.favoriteContacts
 	return (
 		<Row xxl={4} className="g-4">
 			{favoriteContacts.map((contact) => (
@@ -15,4 +15,4 @@ export const FavoritListPage = () => {
 			))}
 		</Row>
 	);
-};
+});

@@ -10,29 +10,18 @@ import {
 	FavoritListPage,
 	GroupListPage
 } from 'src/pages';
-import { Spinner } from 'src/components/Spinner';
-import {
-	setContacts,
-	useGetAllContactsQuery,
-	useGetGroupContactsQuery
-} from 'src/store/reducers';
-import { useDispatch } from 'react-redux';
+import { contactsStore } from 'src/store';
+// import { Spinner } from 'src/components/Spinner';
+
 
 export const MainApp = () => {
-	const dispatch = useDispatch();
-	const { data: allContacts, isSuccess: isContactsSuccess } =
-		useGetAllContactsQuery();
-	const { data: groupContacts, isSuccess: isGroupSuccess } =
-		useGetGroupContactsQuery();
-
 	useEffect(() => {
-		if (isContactsSuccess && isGroupSuccess && allContacts && groupContacts) {
-			dispatch(setContacts({ allContacts, groupContacts }));
-		}
-	}, [allContacts, groupContacts, isContactsSuccess, isGroupSuccess, dispatch]);
+		contactsStore.getContacts();
+		contactsStore.getGroupContacts();
+	}, []);
 
-	if (!isContactsSuccess || !isGroupSuccess || !allContacts || !groupContacts)
-		return <Spinner />;
+	// if (!isContactsSuccess || !isGroupSuccess || !allContacts || !groupContacts)
+	// 	return <Spinner />;
 
 	return (
 		<ThemeProvider

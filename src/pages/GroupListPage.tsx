@@ -1,10 +1,11 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
-import { useAppSelector } from 'src/hooks';
-import { selectGroupContacts } from 'src/store/selectors';
+import { contactsStore } from 'src/store';
 
-export const GroupListPage = () => {
-	const groupContacts = useAppSelector(selectGroupContacts);
+
+export const GroupListPage = observer(() => {	
+	const groupContacts = contactsStore.groupContacts
 	return (
 		<Row xxl={4}>
 			{groupContacts.map((groupContacts) => (
@@ -14,4 +15,4 @@ export const GroupListPage = () => {
 			))}
 		</Row>
 	);
-};
+});

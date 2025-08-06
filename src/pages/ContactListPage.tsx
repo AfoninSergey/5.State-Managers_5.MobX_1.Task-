@@ -1,11 +1,11 @@
+import { observer } from 'mobx-react-lite';
 import { Col, Row } from 'react-bootstrap';
 import { ContactCard } from 'src/components/ContactCard';
 import { FilterForm } from 'src/components/FilterForm';
-import { useAppSelector } from 'src/hooks';
-import { selectAllContacts } from 'src/store/selectors';
+import { contactsStore } from 'src/store';
 
-export const ContactListPage = () => {
-	const allContacts = useAppSelector(selectAllContacts);
+export const ContactListPage = observer(() => {
+	const allContacts = contactsStore.allContacts
 
 	return (
 		<Row xxl={1}>
@@ -23,4 +23,4 @@ export const ContactListPage = () => {
 			</Col>
 		</Row>
 	);
-};
+})

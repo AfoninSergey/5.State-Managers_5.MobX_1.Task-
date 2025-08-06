@@ -3,13 +3,13 @@ import { useParams } from 'react-router-dom';
 import { GroupContactsCard } from 'src/components/GroupContactsCard';
 import { Empty } from 'src/components/Empty';
 import { ContactCard } from 'src/components/ContactCard';
-import { useAppSelector } from 'src/hooks';
-import { selectContactsByIds, selectGroupById } from 'src/store/selectors';
+import { contactsStore } from 'src/store';
+import { observer } from 'mobx-react-lite';
 
-export const GroupPage = () => {
+export const GroupPage = observer(() => {
 	const { groupId } = useParams<{ groupId: string }>();
-	const group = useAppSelector(selectGroupById(groupId));
-	const contacts = useAppSelector(selectContactsByIds(group));
+	const group = contactsStore.groupById(groupId);
+	const contacts = contactsStore.contactsByIds(group)
 
 	return (
 		<Row className="g-4">
@@ -37,4 +37,4 @@ export const GroupPage = () => {
 			)}
 		</Row>
 	);
-};
+});
