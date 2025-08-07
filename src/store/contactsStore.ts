@@ -1,6 +1,7 @@
 import { makeAutoObservable } from 'mobx';
 import { api } from 'src/api';
 import { ContactDto, GroupContactsDto } from 'src/types/dto';
+import { appStore } from './appStore';
 
 interface ContactsStore {
 	allContacts: ContactDto[];
@@ -29,7 +30,6 @@ export const contactsStore: ContactsStore = makeAutoObservable({
 	clearFilters() {
 		this.filteredContacts = this.allContacts;
 	},
-
 	searchContacts(name: string) {
 		this.filteredContacts = this.allContacts.filter((contact) =>
 			contact.name.toLocaleLowerCase().includes(name.toLocaleLowerCase())
@@ -45,18 +45,25 @@ export const contactsStore: ContactsStore = makeAutoObservable({
 		}
 	},
 	*getContacts() {
-		const contacts: ContactDto[] = yield api.getAllContacts();
-
-		if (contacts) {
-			this.allContacts = contacts;
-			this.filteredContacts = contacts;
+		appStore.setIsLoading();
+		const response: ContactDto[] | { error: string } = yield api.getAllContacts();
+		if ('error' in response) {
+			appStore.setError();
+		} else {
+			this.allContacts = response;
+			this.filteredContacts = response;
+			appStore.reset();
 		}
 	},
 	*getGroupContacts() {
-		const groupContacts: GroupContactsDto[] = yield api.getGroupContacts();
-
-		if (groupContacts) {
-			this.groupContacts = groupContacts;
+		appStore.setIsLoading();
+		const response: GroupContactsDto[] | { error: string } =
+			yield api.getGroupContacts();
+		if ('error' in response) {
+			appStore.setError();
+		} else {
+			this.groupContacts = response;
+			appStore.reset();
 		}
 	},
 	get contactById() {

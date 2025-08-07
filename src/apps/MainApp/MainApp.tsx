@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import './MainApp.scss';
+import { observer } from 'mobx-react-lite';
 import { ThemeProvider } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
@@ -10,18 +11,24 @@ import {
 	FavoritListPage,
 	GroupListPage
 } from 'src/pages';
-import { contactsStore } from 'src/store';
-// import { Spinner } from 'src/components/Spinner';
+import { appStore, contactsStore } from 'src/store';
+import { Spinner } from 'src/components/Spinner';
+import { ErrorMessage } from 'src/components/Error';
 
+export const MainApp = observer(() => {
+	const isLoading = appStore.isLoading
+	const error = appStore.error
 
-export const MainApp = () => {
 	useEffect(() => {
 		contactsStore.getContacts();
 		contactsStore.getGroupContacts();
 	}, []);
 
-	// if (!isContactsSuccess || !isGroupSuccess || !allContacts || !groupContacts)
-	// 	return <Spinner />;
+	if (isLoading)
+		return <Spinner />;
+
+	if (error)
+		return <ErrorMessage/>
 
 	return (
 		<ThemeProvider
@@ -46,4 +53,4 @@ export const MainApp = () => {
 			</BrowserRouter>
 		</ThemeProvider>
 	);
-};
+});

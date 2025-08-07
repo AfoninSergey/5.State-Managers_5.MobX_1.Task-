@@ -13,7 +13,7 @@ class Api {
 	}
 
 	async fetchQuery(url: string) {
-		return fetch(`${BASE_URL}/${url}`).then((response) => response.json());
+		return fetch(`${BASE_URL}/${url}`).then((response) => response.json()).catch(error => console.error(error));
 	}
 }
 
