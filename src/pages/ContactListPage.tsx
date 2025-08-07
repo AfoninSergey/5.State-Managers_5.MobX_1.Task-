@@ -5,7 +5,7 @@ import { FilterForm } from 'src/components/FilterForm';
 import { contactsStore } from 'src/store';
 
 export const ContactListPage = observer(() => {
-	const allContacts = contactsStore.allContacts
+	const contacts = contactsStore.filteredContacts
 
 	return (
 		<Row xxl={1}>
@@ -14,7 +14,7 @@ export const ContactListPage = observer(() => {
 			</Col>
 			<Col>
 				<Row xxl={4} className="g-4">
-					{allContacts.map((contact) => (
+					{contacts.map((contact) => (
 						<Col key={contact.id}>
 							<ContactCard contact={contact} withLink />
 						</Col>

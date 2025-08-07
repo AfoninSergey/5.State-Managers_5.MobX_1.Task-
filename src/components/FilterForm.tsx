@@ -1,7 +1,5 @@
 import { Formik } from 'formik';
 import { Col, Form, InputGroup, Row } from 'react-bootstrap';
-import { clearFilters, filterByGroup, searchContacts } from 'src/store/reducers';
-import { useDispatch } from 'react-redux';
 import { contactsStore } from 'src/store';
 import { observer } from 'mobx-react-lite';
 
@@ -12,16 +10,15 @@ export interface FilterFormValues {
 
 export const FilterForm = observer(() => {
 	const groupContacts = contactsStore.groupContacts;
-	const dispatch = useDispatch();
-
+	
 	const onSubmit = (fv: Partial<FilterFormValues>) => {
-		dispatch(clearFilters());
+		contactsStore.clearFilters()
 
 		if (fv.name) {
-			dispatch(searchContacts(fv.name));
+			contactsStore.searchContacts(fv.name)
 		}
 		if (fv.groupId) {
-			dispatch(filterByGroup(fv.groupId));
+			contactsStore.filterByGroup(fv.groupId)
 		}
 	};
 

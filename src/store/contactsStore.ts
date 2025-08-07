@@ -4,6 +4,7 @@ import { ContactDto, GroupContactsDto } from 'src/types/dto';
 
 interface ContactsStore {
 	allContacts: ContactDto[];
+	filteredContacts: ContactDto[];
 	groupContacts: GroupContactsDto[];
 	getContacts: () => Generator<Promise<ContactDto[]>, void, ContactDto[]>;
 	getGroupContacts: () => Generator<
@@ -15,18 +16,40 @@ interface ContactsStore {
 	contactsByIds: (group: GroupContactsDto | undefined) => ContactDto[];
 	favoriteContacts: ContactDto[];
 	groupById: (groupId: string | undefined) => GroupContactsDto | undefined;
+	clearFilters: () => void;
+	searchContacts: (name: string) => void;
+	filterByGroup: (groupId: GroupContactsDto['id']) => void;
 }
 
 export const contactsStore: ContactsStore = makeAutoObservable({
 	allContacts: [] as ContactDto[],
+	filteredContacts: [] as ContactDto[],
 	groupContacts: [] as GroupContactsDto[],
 
-	
+	clearFilters() {
+		this.filteredContacts = this.allContacts;
+	},
+
+	searchContacts(name: string) {
+		this.filteredContacts = this.allContacts.filter((contact) =>
+			contact.name.toLocaleLowerCase().includes(name.toLocaleLowerCase())
+		);
+	},
+	filterByGroup(groupId: GroupContactsDto['id']) {
+		const groupContact = this.groupContacts.find((group) => group.id === groupId);
+
+		if (groupContact) {
+			this.filteredContacts = this.filteredContacts.filter((contact) =>
+				groupContact.contactIds.includes(contact.id)
+			);
+		}
+	},
 	*getContacts() {
 		const contacts: ContactDto[] = yield api.getAllContacts();
 
 		if (contacts) {
 			this.allContacts = contacts;
+			this.filteredContacts = contacts;
 		}
 	},
 	*getGroupContacts() {
