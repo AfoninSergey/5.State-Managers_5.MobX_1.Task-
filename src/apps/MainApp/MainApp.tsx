@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import './MainApp.scss';
+import { observer } from 'mobx-react-lite';
 import { ThemeProvider } from 'react-bootstrap';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from 'src/components/Layout';
@@ -10,29 +11,24 @@ import {
 	FavoritListPage,
 	GroupListPage
 } from 'src/pages';
+import { appStore, contactsStore } from 'src/store';
 import { Spinner } from 'src/components/Spinner';
-import {
-	setContacts,
-	useGetAllContactsQuery,
-	useGetGroupContactsQuery
-} from 'src/store/reducers';
-import { useDispatch } from 'react-redux';
+import { ErrorMessage } from 'src/components/Error';
 
-export const MainApp = () => {
-	const dispatch = useDispatch();
-	const { data: allContacts, isSuccess: isContactsSuccess } =
-		useGetAllContactsQuery();
-	const { data: groupContacts, isSuccess: isGroupSuccess } =
-		useGetGroupContactsQuery();
+export const MainApp = observer(() => {
+	const isLoading = appStore.isLoading
+	const error = appStore.error
 
 	useEffect(() => {
-		if (isContactsSuccess && isGroupSuccess && allContacts && groupContacts) {
-			dispatch(setContacts({ allContacts, groupContacts }));
-		}
-	}, [allContacts, groupContacts, isContactsSuccess, isGroupSuccess, dispatch]);
+		contactsStore.getContacts();
+		contactsStore.getGroupContacts();
+	}, []);
 
-	if (!isContactsSuccess || !isGroupSuccess || !allContacts || !groupContacts)
+	if (isLoading)
 		return <Spinner />;
+
+	if (error)
+		return <ErrorMessage/>
 
 	return (
 		<ThemeProvider
@@ -57,4 +53,4 @@ export const MainApp = () => {
 			</BrowserRouter>
 		</ThemeProvider>
 	);
-};
+});

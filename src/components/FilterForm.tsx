@@ -1,27 +1,24 @@
 import { Formik } from 'formik';
 import { Col, Form, InputGroup, Row } from 'react-bootstrap';
-import { selectGroupContacts } from 'src/store/selectors';
-import { useAppSelector } from 'src/hooks';
-import { clearFilters, filterByGroup, searchContacts } from 'src/store/reducers';
-import { useDispatch } from 'react-redux';
+import { contactsStore } from 'src/store';
+import { observer } from 'mobx-react-lite';
 
 export interface FilterFormValues {
 	name: string;
 	groupId: string;
 }
 
-export const FilterForm = () => {
-	const groupContacts = useAppSelector(selectGroupContacts);	
-	const dispatch = useDispatch();
+export const FilterForm = observer(() => {
+	const groupContacts = contactsStore.groupContacts;
+	
+	const onSubmit = (fv: Partial<FilterFormValues>) => {
+		contactsStore.clearFilters()
 
-	const onSubmit = (fv: Partial<FilterFormValues>) => {	
-		dispatch(clearFilters());
-		
-		if (fv.name) {		
-			dispatch(searchContacts(fv.name))
+		if (fv.name) {
+			contactsStore.searchContacts(fv.name)
 		}
-		if (fv.groupId) {		
-			dispatch(filterByGroup(fv.groupId))
+		if (fv.groupId) {
+			contactsStore.filterByGroup(fv.groupId)
 		}
 	};
 
@@ -61,4 +58,4 @@ export const FilterForm = () => {
 			)}
 		</Formik>
 	);
-};
+});

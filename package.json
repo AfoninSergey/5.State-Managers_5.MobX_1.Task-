@@ -2,7 +2,7 @@
 	"name": "contacts",
 	"version": "0.1.0",
 	"private": true,
-	"devDependencies": {		
+	"devDependencies": {
 		"@testing-library/jest-dom": "5.16.5",
 		"@testing-library/react": "13.4.0",
 		"@testing-library/user-event": "13.5.0",
@@ -48,9 +48,7 @@
 		]
 	},
 	"dependencies": {
-		"react-redux": "^8.0.5",
-		"redux": "^4.2.0",
-		"redux-thunk": "^2.4.2",
-		"@reduxjs/toolkit": "^1.9.1"
+		"mobx": "^6.13.7",
+		"mobx-react-lite": "^4.1.0"
 	}
 }
